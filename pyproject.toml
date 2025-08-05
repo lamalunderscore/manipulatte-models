@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "manipulatte-models"
+version = "0.1.0"
+description = "A source code collection of models that have been adjusted to facilitate the ManipuLatte interface."
+packages = [{include = "manipulatte-models"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+transformers = "^4.52.2"
+torch = "^2.6.0"
+numpy = "^1.21"
+einops = "^0.7.0"
+recorder = "^0.1.0"
+absl-py = "~1.4.0"
+sentencepiece = "^0.2.0"
+jaxtyping = "^0.2.28"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "D"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"examples/*" = ["D"]
+"tests/*" = ["D"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+known-first-party = ["manipulatte"]
